@@ -702,6 +702,10 @@ public abstract class GribCollectionImmutable implements Closeable, FileCacheabl
       return info.percentile;
     }
 
+    public int getConstituentType() {
+      return info.constituentType;
+    }
+
     public String getIntvName() {
       return info.intvName;
     }
@@ -826,6 +830,7 @@ public abstract class GribCollectionImmutable implements Closeable, FileCacheabl
 
       // derived from pds
       final int category, parameter, levelType, intvType, ensDerivedType, probType, percentile;
+      final int constituentType; // for PDT 4.40 (atmospheric chemical constituents)
       @Nullable
       final String intvName; // eg "mixed intervals, 3 Hour, etc"
       final String probabilityName;
@@ -849,6 +854,7 @@ public abstract class GribCollectionImmutable implements Closeable, FileCacheabl
         this.genProcessType = gcVar.genProcessType;
         this.spatialStatType = gcVar.spatialStatType;
         this.percentile = gcVar.percentile;
+        this.constituentType = gcVar.constituentType;
       }
 
       @Override

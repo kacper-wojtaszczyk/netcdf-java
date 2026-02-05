@@ -64,6 +64,8 @@ public abstract class Grib2Pds {
         return new Grib2Pds31(input);
       case 32:
         return new Grib2Pds32(input);
+      case 40:
+        return new Grib2Pds40(input);
       case 48:
         return new Grib2Pds48(input);
       case 60:
@@ -216,6 +218,10 @@ public abstract class Grib2Pds {
 
   public boolean isAerosol() {
     return (template == 48);
+  }
+
+  public boolean isChemical() {
+    return (template == 40);
   }
 
   public boolean isEnsemble() {
@@ -407,6 +413,15 @@ public abstract class Grib2Pds {
     int getNumSatelliteBands();
 
     SatelliteBand[] getSatelliteBands();
+  }
+
+  public interface PdsChemical {
+    /**
+     * Atmospheric chemical constituent type (Code Table 4.230)
+     *
+     * @return constituent type code
+     */
+    int getConstituentType();
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////
@@ -1573,6 +1588,84 @@ public abstract class Grib2Pds {
 
     public int templateLength() {
       return 24 + getNumSatelliteBands() * octetsPerBand;
+    }
+  }
+
+  ///////////////////////////////////////////////////////////////////////////////
+
+  /**
+   * Product definition template 4.40 - analysis or forecast at a horizontal level or in a horizontal layer
+   * at a point in time for atmospheric chemical constituents.
+   *
+   * @see "https://codes.ecmwf.int/grib/format/grib2/templates/4/40"
+   */
+  public static class Grib2Pds40 extends Grib2Pds implements PdsChemical {
+
+    Grib2Pds40(byte[] input) {
+      super(input);
+    }
+
+    @Override
+    public int getConstituentType() {
+      return GribNumbers.uint2(getOctet(12), getOctet(13));
+    }
+
+    @Override
+    public int getGenProcessType() {
+      return getOctet(14);
+    }
+
+    @Override
+    public int getBackProcessId() {
+      return getOctet(15);
+    }
+
+    @Override
+    public int getGenProcessId() {
+      return getOctet(16);
+    }
+
+    public int getHoursAfterCutoff() {
+      return GribNumbers.int2(getOctet(17), getOctet(18));
+    }
+
+    public int getMinutesAfterCutoff() {
+      return getOctet(19);
+    }
+
+    @Override
+    public int getTimeUnit() {
+      return getOctet(20);
+    }
+
+    @Override
+    public int getForecastTime() {
+      return GribNumbers.int4(getOctet(21), getOctet(22), getOctet(23), getOctet(24));
+    }
+
+    @Override
+    public int getLevelType1() {
+      return getOctet(25);
+    }
+
+    @Override
+    public double getLevelValue1() {
+      return getScaledValue(26);
+    }
+
+    @Override
+    public int getLevelType2() {
+      return getOctet(31);
+    }
+
+    @Override
+    public double getLevelValue2() {
+      return getScaledValue(32);
+    }
+
+    @Override
+    public int templateLength() {
+      return 36;
     }
   }
 

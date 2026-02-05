@@ -43,6 +43,7 @@ public class TestGrib2Records {
     result.add(new Object[] {"rugley.pds15.grib2", 0, 15, 41760, "2010-10-13T18:00:00Z"});
     result.add(new Object[] {"Lannion.pds31.grib2", 0, 31, 5760000, "2013-11-18T02:00:00Z"});
     result.add(new Object[] {"BOM_synsat.pds32.grib2", 0, 32, 9690, "2020-05-06T12:00:00Z"});
+    result.add(new Object[] {"cams.pds40.grib2", 0, 40, 294000, "2026-01-19T16:00:00Z"});
     return result;
   }
 

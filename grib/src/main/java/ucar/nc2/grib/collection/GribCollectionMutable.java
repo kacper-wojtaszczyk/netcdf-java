@@ -427,6 +427,7 @@ public class GribCollectionMutable implements Closeable {
 
     // derived from pds
     public final int category, parameter, levelType, intvType, ensDerivedType, probType, percentile;
+    public final int constituentType; // for PDT 4.40 (atmospheric chemical constituents)
     private String intvName; // eg "mixed intervals, 3 Hour, etc"
     public final String probabilityName;
     public final boolean isLayer, isEnsemble;
@@ -471,6 +472,7 @@ public class GribCollectionMutable implements Closeable {
         this.probType = -1;
         this.probabilityName = null;
         this.percentile = -1;
+        this.constituentType = -1;
 
         this.genProcessType = pds.getGenProcess(); // LOOK process vs process type ??
         this.isEnsemble = pds.isEnsemble();
@@ -518,6 +520,13 @@ public class GribCollectionMutable implements Closeable {
           this.percentile = -1;
         }
 
+        if (pds.isChemical()) {
+          Grib2Pds.PdsChemical pdsChem = (Grib2Pds.PdsChemical) pds;
+          this.constituentType = pdsChem.getConstituentType();
+        } else {
+          this.constituentType = -1;
+        }
+
         this.genProcessType = pds.getGenProcessType();
         this.isEnsemble = pds.isEnsemble();
 
@@ -558,6 +567,7 @@ public class GribCollectionMutable implements Closeable {
       this.spatialStatType = other.spatialStatType;
       this.isEnsemble = other.isEnsemble;
       this.percentile = other.percentile;
+      this.constituentType = other.constituentType;
     }
 
     public List<Coordinate> getCoordinates() {

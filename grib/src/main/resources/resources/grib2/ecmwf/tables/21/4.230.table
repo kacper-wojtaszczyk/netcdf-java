@@ -434,4 +434,15 @@
 62204 62204 Rumex (Dock, Sorrel) pollen
 62205 62205 Urtica (Nettle) pollen
 62300 62300 Poaceae (Grass family) pollen
+# CAMS European Air Quality local codes
+# Source: https://forum.ecmwf.int/t/how-to-identify-fields-in-european-air-quality-forecast-grib-files/1563
+40008 40008 Particulate matter d < 10 um (PM10)
+40009 40009 Particulate matter d < 2.5 um (PM2.5)
+62094 62094 Residential elementary carbon
+62095 62095 Total elementary carbon
+62096 62096 Wildfire PM10
+62097 62097 PM2.5 anthropogenic fossil fuel carbon
+62098 62098 PM2.5 anthropogenic wood burning carbon
+62099 62099 Secondary inorganic aerosol (SIA)
+64002 64002 Olive pollen
 65535 65535 Missing

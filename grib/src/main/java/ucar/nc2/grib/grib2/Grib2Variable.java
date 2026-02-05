@@ -154,6 +154,15 @@ public class Grib2Variable {
         return false;
     }
 
+    if (pds.isChemical() != pds2.isChemical())
+      return false;
+    if (pds.isChemical()) {
+      Grib2Pds.PdsChemical pdsChem = (Grib2Pds.PdsChemical) pds;
+      Grib2Pds.PdsChemical pdsChem2 = (Grib2Pds.PdsChemical) pds2;
+      if (pdsChem.getConstituentType() != pdsChem2.getConstituentType())
+        return false;
+    }
+
     // if this uses any local tables, then we have to add the center id, and subcenter if present
     if ((pds2.getParameterCategory() > 191) || (pds2.getParameterNumber() > 191) || (pds2.getLevelType1() > 191)
         || (pds2.isTimeInterval() && pds2.getStatisticalProcessType() > 191) || (ensDerivedType > 191)
@@ -227,6 +236,12 @@ public class Grib2Variable {
     if (pds.isPercentile()) {
       Grib2Pds.PdsPercentile pdsPerc = (Grib2Pds.PdsPercentile) pds;
       result += result * 31 + pdsPerc.getPercentileValue();
+    }
+
+    // each chemical constituent generates a separate variable
+    if (pds.isChemical()) {
+      Grib2Pds.PdsChemical pdsChem = (Grib2Pds.PdsChemical) pds;
+      result += result * 31 + pdsChem.getConstituentType();
     }
 
     // if this uses any local tables, then we have to add the center id, and subcenter if present

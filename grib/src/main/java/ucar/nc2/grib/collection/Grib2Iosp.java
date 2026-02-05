@@ -84,6 +84,15 @@ public class Grib2Iosp extends GribIosp {
       if (vindex.getPercentileValue() >= 0) {
         f.format("_Percentile%2d", vindex.getPercentileValue());
       }
+
+      if (vindex.getConstituentType() >= 0) {
+        String constituentName = cust.getCodeTableValue("4.230", vindex.getConstituentType());
+        if (constituentName != null && !constituentName.isEmpty()) {
+          f.format("_%s", GribUtils.makeNameFromDescription(constituentName));
+        } else {
+          f.format("_Constituent%d", vindex.getConstituentType());
+        }
+      }
       return f.toString();
     }
   }
@@ -142,6 +151,15 @@ public class Grib2Iosp extends GribIosp {
 
       if (vindex.getPercentileValue() >= 0) {
         f.format(" %d Percentile", vindex.getPercentileValue());
+      }
+
+      if (vindex.getConstituentType() >= 0) {
+        String constituentName = cust.getCodeTableValue("4.230", vindex.getConstituentType());
+        if (constituentName != null && !constituentName.isEmpty()) {
+          f.format(" (%s)", constituentName);
+        } else {
+          f.format(" (Constituent %d)", vindex.getConstituentType());
+        }
       }
 
       if (vindex.getLevelType() != GribNumbers.UNDEFINED) { // satellite data doesnt have a level

@@ -1,4 +1,45 @@
 # Code table 4.230 - Atmospheric chemical constituent type for ECMWF
+# CAMS European Air Quality local codes
+# Source: https://forum.ecmwf.int/t/how-to-identify-fields-in-european-air-quality-forecast-grib-files/1563
+
+# Standard WMO codes used by CAMS (included here for completeness)
+0 0 Ozone O3
+4 4 Carbon monoxide CO
+5 5 Nitrogen dioxide NO2
+7 7 Formaldehyde HCHO
+8 8 Sulphur dioxide SO2
+9 9 Ammonia NH3
+10 10 Glyoxal CHOCHO
+11 11 Nitrogen monoxide NO
+
+# ECMWF local codes for particulate matter (40xxx range)
+40008 40008 Particulate matter d < 10 um PM10
+40009 40009 Particulate matter d < 2.5 um PM2.5
+
+# Aggregate/lumped species (60xxx range)
+60013 60013 Non-methane VOCs NMVOC
+60018 60018 Peroxyacyl nitrates PANs
+
+# Aerosol species (62xxx range)
+62001 62001 Dust
+62008 62008 Sea salt dry
+62010 62010 Total organic matter dry
+62094 62094 Residential elementary carbon
+62095 62095 Total elementary carbon
+62096 62096 Wildfire PM10
+62097 62097 PM2.5 anthropogenic fossil fuel carbon
+62098 62098 PM2.5 anthropogenic wood burning carbon
+62099 62099 Secondary inorganic aerosol SIA
+
+# Pollen types (62xxx-64xxx range)
+62100 62100 Alder pollen
+62101 62101 Birch pollen
+62200 62200 Ragweed pollen
+62201 62201 Mugwort pollen
+62300 62300 Grass pollen
+64002 64002 Olive pollen
+
+# Other ECMWF local codes (65xxx range)
 65524 65524 Stratospheric Ozone
 65525 65525 Nitrate aerosol
 65526 65526 Condensable gas type 1
